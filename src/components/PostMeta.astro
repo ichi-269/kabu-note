@@ -1,0 +1,47 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+}
+
+const { pubDate, tags, draft } = Astro.props.post.data;
+// frontmatter の日付は UTC の 0 時として読まれるため、表示も UTC に揃える
+const dateLabel = pubDate.toLocaleDateString('ja-JP', { dateStyle: 'long', timeZone: 'UTC' });
+---
+
+<div class="meta">
+  <time datetime={pubDate.toISOString().slice(0, 10)}>{dateLabel}</time>
+  {draft && <strong>下書き</strong>}
+  {
+    tags.length > 0 && (
+      <ul aria-label="タグ">
+        {tags.map((tag) => <li>{tag}</li>)}
+      </ul>
+    )
+  }
+</div>
+
+<style>
+  .meta,
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+  }
+
+  .meta {
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li::before {
+    content: '#';
+  }
+</style>
