@@ -28,3 +28,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `npm run preview`: ビルド結果をローカルで確認
 
 テスト、リンター、フォーマッターは未導入。
+
+## 公開
+
+S3(非公開バケット)+ CloudFront で配信する。AWS リソースは `infra/template.yaml`(CloudFormation、スタック名 `kabu-note`、`ap-northeast-1`)で管理し、コンソールで直接変更しない。
+
+`master` に push すると、`.github/workflows/deploy.yml` がビルドして公開する。AWS へは OIDC で接続し、アクセスキーは使わない。接続先は GitHub のリポジトリ変数 `AWS_DEPLOY_ROLE_ARN`、`S3_BUCKET`、`CLOUDFRONT_DISTRIBUTION_ID` で指定する。
