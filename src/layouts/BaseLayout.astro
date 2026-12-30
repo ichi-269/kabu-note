@@ -4,12 +4,10 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description: string;
-  /** 一覧など、本文より広い幅を使うページで指定する */
-  wide?: boolean;
 }
 
 const siteName = 'kabu-note';
-const { title, description, wide = false } = Astro.props;
+const { title, description } = Astro.props;
 ---
 
 <!doctype html>
@@ -30,7 +28,7 @@ const { title, description, wide = false } = Astro.props;
         <span>株の分析ノート</span>
       </div>
     </header>
-    <main class:list={{ wide }}>
+    <main>
       <slot />
     </main>
     <footer>
@@ -83,11 +81,8 @@ const { title, description, wide = false } = Astro.props;
     padding: 3rem 1.25rem 5rem;
   }
 
-  main.wide {
-    max-width: 64rem;
-  }
-
   footer {
+    background: #fff;
     padding: 1.5rem 1.25rem;
     border-top: 1px solid var(--border);
     font-size: 0.875rem;
@@ -99,7 +94,7 @@ const { title, description, wide = false } = Astro.props;
     text-decoration: none;
   }
 
-  @media (max-width: 40rem) {
+  @media (max-width: 48rem) {
     main {
       padding-top: 2rem;
     }

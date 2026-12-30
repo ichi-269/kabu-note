@@ -33,15 +33,32 @@ const { Content, headings } = await render(post);
 </BaseLayout>
 
 <style>
+  /* 本文の幅は変えず、余白の分だけ白い面を外側に広げる */
+  article {
+    margin-inline: -3rem;
+    padding: 3rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+  }
+
   h1 {
     margin: 0 0 1.25rem;
     font-size: 2rem;
   }
 
   .back {
-    margin: 4rem 0 0;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--border);
+    margin: 2rem 0 0;
+  }
+
+  /* 狭い画面では、白い面を画面の端まで広げる */
+  @media (max-width: 48rem) {
+    article {
+      margin: -2rem -1.25rem 0;
+      padding: 2rem 1.25rem;
+      border-width: 0 0 1px;
+      border-radius: 0;
+    }
   }
 
   @media (max-width: 40rem) {

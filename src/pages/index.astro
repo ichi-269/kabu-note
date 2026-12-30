@@ -11,7 +11,7 @@ const author = {
 };
 ---
 
-<BaseLayout wide description="決算短信などの公開資料をもとに、個別銘柄の分析や複数銘柄の比較を書いているブログです。">
+<BaseLayout description="決算短信などの公開資料をもとに、個別銘柄の分析や複数銘柄の比較を書いているブログです。">
   <section class="intro">
     <h1>数字から企業を読み解く、株の分析ノート</h1>
     <p>
@@ -47,7 +47,6 @@ const author = {
 
 <style>
   .intro {
-    max-width: var(--content-width);
     margin-bottom: 3.5rem;
   }
 
@@ -67,8 +66,7 @@ const author = {
 
   ul {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
+    gap: 1.25rem;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -76,16 +74,15 @@ const author = {
 
   li {
     position: relative;
-    display: flex;
-    flex-direction: column;
     padding: 1.5rem;
+    background: #fff;
     border: 1px solid var(--border);
     border-radius: 0.75rem;
-    transition: background-color 0.15s;
+    transition: border-color 0.15s;
   }
 
   li:hover {
-    background: #fafbfc;
+    border-color: #b8c1c7;
   }
 
   h3 {
@@ -107,8 +104,6 @@ const author = {
   }
 
   li p {
-    /* 日付とタグをカードの下端にそろえる */
-    flex: 1;
     margin: 0.5rem 0 1rem;
     color: var(--muted);
     font-size: 0.9375rem;
@@ -117,7 +112,8 @@ const author = {
   .author {
     margin-top: 3.5rem;
     padding: 1.5rem;
-    background: var(--surface);
+    background: #fff;
+    border: 1px solid var(--border);
     border-radius: 0.75rem;
   }
 
@@ -135,13 +131,6 @@ const author = {
     margin-bottom: 0.25rem;
     font-size: 1.125rem;
     font-weight: 700;
-  }
-
-  @media (max-width: 48rem) {
-    ul {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 1.25rem;
-    }
   }
 
   @media (max-width: 40rem) {
