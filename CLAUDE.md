@@ -10,8 +10,24 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ページは次の2種類。
 
-- 記事の一覧ページ
+- トップページ(ブログの概要、記事の一覧、著者プロフィール)
 - 各記事のページ
+
+## ディレクトリ構成
+
+```
+src/
+├── content.config.ts   記事の frontmatter のスキーマ
+├── content/posts/      記事の Markdown(template.md は新しい記事のひな形)
+├── pages/              ルーティング(トップ、posts/[...id]、404)
+├── layouts/            全ページ共通の枠(head、ヘッダー、フッター)
+├── components/         ページ間や記事で使う表示部品(日付とタグ、目次)
+├── lib/                記事の取得処理
+└── styles/             global.css: 全ページ共通と色の変数、article.css: 記事本文(Markdown)
+public/                 そのまま配信するファイル(favicon)
+infra/                  AWS リソースの CloudFormation テンプレート
+.github/workflows/      ビルドと公開の自動化
+```
 
 ## 実装方針
 
