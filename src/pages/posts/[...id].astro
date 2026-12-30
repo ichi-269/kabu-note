@@ -2,8 +2,10 @@
 import { render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import PostMeta from '../../components/PostMeta.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getPosts } from '../../lib/posts';
+import '../../styles/article.css';
 
 interface Props {
   post: CollectionEntry<'posts'>;
@@ -15,14 +17,36 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 ---
 
 <BaseLayout title={post.data.title} description={post.data.description}>
   <article>
     <h1>{post.data.title}</h1>
     <PostMeta post={post} />
-    <Content />
+    <TableOfContents headings={headings} />
+    <div class="article-body">
+      <Content />
+    </div>
   </article>
-  <p><a href="/">記事一覧へ戻る</a></p>
+  <p class="back"><a href="/">← 記事一覧へ戻る</a></p>
 </BaseLayout>
+
+<style>
+  h1 {
+    margin: 0 0 1.25rem;
+    font-size: 2rem;
+  }
+
+  .back {
+    margin: 4rem 0 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 40rem) {
+    h1 {
+      font-size: 1.5rem;
+    }
+  }
+</style>

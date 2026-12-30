@@ -1,8 +1,10 @@
 :root {
-  --text: #222;
-  --muted: #666;
-  --border: #ddd;
+  --text: #1a2228;
+  --muted: #65717a;
+  --border: #e4e8eb;
+  --surface: #f5f7f8;
   --link: #0b57a4;
+  --content-width: 40rem;
 }
 
 * {
@@ -10,9 +12,7 @@
 }
 
 body {
-  max-width: 44rem;
-  margin: 0 auto;
-  padding: 0 1.25rem 4rem;
+  margin: 0;
   color: var(--text);
   background: #fff;
   font-family: system-ui, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
@@ -23,28 +23,19 @@ body {
 h1,
 h2,
 h3 {
-  line-height: 1.4;
+  line-height: 1.5;
 }
 
 a {
   color: var(--link);
 }
 
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+
 img {
   max-width: 100%;
   height: auto;
-}
-
-/* 記事内の Markdown の表。幅が足りない画面では横スクロールさせる */
-table {
-  display: block;
-  overflow-x: auto;
-  border-collapse: collapse;
-  overflow-wrap: normal;
-}
-
-th,
-td {
-  padding: 0.4rem 0.75rem;
-  border: 1px solid var(--border);
 }

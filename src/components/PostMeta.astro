@@ -27,12 +27,15 @@ const dateLabel = pubDate.toLocaleDateString('ja-JP', { dateStyle: 'long', timeZ
   ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem 0.75rem;
+    align-items: center;
+    gap: 0.5rem;
   }
 
   .meta {
+    column-gap: 1rem;
     color: var(--muted);
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
+    line-height: 1.6;
   }
 
   ul {
@@ -41,7 +44,9 @@ const dateLabel = pubDate.toLocaleDateString('ja-JP', { dateStyle: 'long', timeZ
     list-style: none;
   }
 
-  li::before {
-    content: '#';
+  li {
+    padding: 0.125rem 0.75rem;
+    background: var(--surface);
+    border-radius: 999px;
   }
 </style>

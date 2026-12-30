@@ -1,0 +1,85 @@
+/* Markdown から生成される記事本文のスタイル */
+.article-body {
+  font-size: 1.0625rem;
+  line-height: 2;
+}
+
+.article-body > * {
+  margin-block: 0 1.75rem;
+}
+
+.article-body h2 {
+  margin-block: 3.5rem 1.25rem;
+  font-size: 1.5rem;
+}
+
+.article-body h3 {
+  margin-block: 2.5rem 1rem;
+  font-size: 1.1875rem;
+}
+
+.article-body :is(h2, h3) {
+  /* 固定ヘッダーに見出しが隠れないようにする */
+  scroll-margin-top: 5rem;
+}
+
+.article-body :is(ul, ol) {
+  padding-left: 1.5rem;
+}
+
+.article-body li + li {
+  margin-top: 0.5rem;
+}
+
+.article-body blockquote {
+  margin-inline: 0;
+  padding: 1rem 1.25rem;
+  color: var(--muted);
+  background: var(--surface);
+  border-radius: 0.5rem;
+}
+
+/* 幅が足りない画面では、表だけを横スクロールさせる */
+.article-body table {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.article-body :is(th, td) {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.article-body th {
+  background: var(--surface);
+  font-weight: 600;
+}
+
+@media (max-width: 40rem) {
+  .article-body {
+    font-size: 1rem;
+  }
+
+  .article-body h2 {
+    font-size: 1.3125rem;
+  }
+
+  /* 数値の途中では折り返さず、かっこの前などで折り返して画面に収める */
+  .article-body table {
+    font-size: 0.875rem;
+    overflow-wrap: normal;
+    white-space: normal;
+    word-break: keep-all;
+  }
+
+  .article-body :is(th, td) {
+    padding: 0.625rem 0.75rem;
+  }
+}

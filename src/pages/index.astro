@@ -4,20 +4,32 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { getPosts } from '../lib/posts';
 
 const posts = await getPosts();
+
+const author = {
+  name: 'ichi',
+  bio: '本業は SE です。株の分析結果を備忘録として残すために、このブログを始めました。',
+};
 ---
 
-<BaseLayout description="株の分析記事の一覧">
-  <h1>記事一覧</h1>
+<BaseLayout wide description="決算短信などの公開資料をもとに、個別銘柄の分析や複数銘柄の比較を書いているブログです。">
+  <section class="intro">
+    <h1>数字から企業を読み解く、株の分析ノート</h1>
+    <p>
+      kabu-note は、気になった企業の業績や財務を調べてまとめるブログです。1つの銘柄を掘り下げる回と、複数の銘柄を比べる回があります。決算短信などの公開資料をもとに、利益の増減の理由や会社ごとの違いを整理しています。
+    </p>
+  </section>
+
+  <h2>記事一覧</h2>
   {
     posts.length > 0 ? (
       <ul>
         {posts.map((post) => (
           <li>
-            <h2>
+            <h3>
               <a href={`/posts/${post.id}/`}>{post.data.title}</a>
-            </h2>
-            <PostMeta post={post} />
+            </h3>
             <p>{post.data.description}</p>
+            <PostMeta post={post} />
           </li>
         ))}
       </ul>
@@ -25,26 +37,124 @@ const posts = await getPosts();
       <p>まだ記事がありません。</p>
     )
   }
+
+  <section class="author">
+    <h2>著者プロフィール</h2>
+    <p class="name">{author.name}</p>
+    <p>{author.bio}</p>
+  </section>
 </BaseLayout>
 
 <style>
+  .intro {
+    max-width: var(--content-width);
+    margin-bottom: 3.5rem;
+  }
+
+  h1 {
+    margin: 0 0 1rem;
+    font-size: 1.75rem;
+  }
+
+  .intro p {
+    margin: 0;
+  }
+
+  h2 {
+    margin: 0 0 1.25rem;
+    font-size: 1.25rem;
+  }
+
   ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
   li {
-    padding-block: 1.5rem;
-    border-bottom: 1px solid var(--border);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    transition: background-color 0.15s;
   }
 
-  h2 {
-    margin: 0 0 0.25rem;
+  li:hover {
+    background: #fafbfc;
+  }
+
+  h3 {
+    margin: 0;
     font-size: 1.25rem;
   }
 
+  h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* カード全体をクリックできるようにする */
+  h3 a::after {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    content: '';
+  }
+
   li p {
-    margin: 0.5rem 0 0;
+    /* 日付とタグをカードの下端にそろえる */
+    flex: 1;
+    margin: 0.5rem 0 1rem;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  .author {
+    margin-top: 3.5rem;
+    padding: 1.5rem;
+    background: var(--surface);
+    border-radius: 0.75rem;
+  }
+
+  .author h2 {
+    margin-bottom: 0.75rem;
+    font-size: 1rem;
+  }
+
+  .author p {
+    margin: 0;
+    font-size: 0.9375rem;
+  }
+
+  .author .name {
+    margin-bottom: 0.25rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  @media (max-width: 48rem) {
+    ul {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    h1 {
+      font-size: 1.375rem;
+    }
+
+    li {
+      padding: 1.25rem;
+    }
+
+    h3 {
+      font-size: 1.125rem;
+    }
   }
 </style>
