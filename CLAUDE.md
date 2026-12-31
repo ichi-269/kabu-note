@@ -24,7 +24,7 @@ src/
 ├── components/         ページ間や記事で使う表示部品(日付とタグ、目次)
 ├── lib/                記事の取得処理
 └── styles/             global.css: 全ページ共通と色の変数、article.css: 記事本文(Markdown)
-public/                 そのまま配信するファイル(favicon)
+public/                 そのまま配信するファイル(favicon、robots.txt)
 infra/                  AWS リソースの CloudFormation テンプレート
 .github/workflows/      ビルドと公開の自動化
 ```
@@ -47,6 +47,8 @@ infra/                  AWS リソースの CloudFormation テンプレート
 
 ## 公開
 
-S3(非公開バケット)+ CloudFront で配信する。AWS リソースは `infra/template.yaml`(CloudFormation、スタック名 `kabu-note`、`ap-northeast-1`)で管理し、コンソールで直接変更しない。
+S3(非公開バケット)+ CloudFront で配信する。AWS リソースは `infra/template.yaml`(CloudFormation、スタック名 `kabu-note`、`ap-northeast-1`)で管理し、コンソールで直接変更しない。HTTPS 証明書だけは CloudFront の制約で `us-east-1` に置くため、`infra/certificate.yaml`(スタック名 `kabu-note-certificate`)に分けている。
+
+公開 URL は `https://kabu-note.click`(Route 53 で登録)。`cloudfront.net` の URL は、CloudFront Function でこのドメインへ転送する。ドメインは `astro.config.mjs` の `site`、`public/robots.txt`、`infra/` のパラメータに書いてある。
 
 `master` に push すると、`.github/workflows/deploy.yml` がビルドして公開する。AWS へは OIDC で接続し、アクセスキーは使わない。接続先は GitHub のリポジトリ変数 `AWS_DEPLOY_ROLE_ARN`、`S3_BUCKET`、`CLOUDFRONT_DISTRIBUTION_ID` で指定する。

@@ -2,7 +2,7 @@
 
 株の分析記事を公開するブログです。決算短信などの公開資料をもとに、個別銘柄の分析や複数銘柄の比較を載せています。
 
-公開サイト: https://d326m05il72lnl.cloudfront.net
+公開サイト: https://kabu-note.click
 
 [Astro](https://astro.build) で作った静的サイトで、AWS の S3 と CloudFront で配信しています。
 
@@ -45,14 +45,26 @@ http://localhost:4321 で表示できます。
 
 ### AWS 環境を新しく作る場合
 
-AWS のリソースは `infra/template.yaml`(CloudFormation)にまとめています。別のリポジトリから公開する場合は、先にテンプレートの `GitHubSubject` をそのリポジトリに合わせて変更します。
+AWS のリソースは `infra/` の CloudFormation テンプレートにまとめています。先に Route 53 でドメインを登録し、2つのテンプレートの `DomainName` と `HostedZoneId`、`astro.config.mjs` の `site`、`public/robots.txt` の URL をそのドメインに合わせて変更します。別のリポジトリから公開する場合は、`infra/template.yaml` の `GitHubSubject` も変更します。
+
+1. HTTPS 用の証明書を作ります。CloudFront で使う証明書は `us-east-1` に置く必要があります。
+
+```sh
+aws cloudformation deploy \
+  --region us-east-1 \
+  --stack-name kabu-note-certificate \
+  --template-file infra/certificate.yaml
+```
+
+2. スタックの出力 `CertificateArn` を指定して、残りのリソースを作ります。
 
 ```sh
 aws cloudformation deploy \
   --region ap-northeast-1 \
   --stack-name kabu-note \
   --template-file infra/template.yaml \
-  --capabilities CAPABILITY_IAM
+  --capabilities CAPABILITY_IAM \
+  --parameter-overrides CertificateArn=<証明書の ARN>
 ```
 
 作成後、スタックの出力を GitHub の Settings → Secrets and variables → Actions → Variables に登録します。
